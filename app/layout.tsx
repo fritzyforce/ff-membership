@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 import { THEME_INIT_SCRIPT } from "@/components/ui/theme-toggle";
+import { RECOVERY_INIT_SCRIPT } from "@/lib/recovery";
 
 import "./globals.css";
 
@@ -31,6 +32,7 @@ export default function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: RECOVERY_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="bg-surface-page antialiased">{children}</body>

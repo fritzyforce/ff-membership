@@ -36,9 +36,6 @@ export default function HomeView() {
             Portal keanggotaan Fritzy Force. Fanbase Fritzy Rosmerian JKT48 Gen 12.
           </p>
           <div className="flex w-full max-w-[320px] flex-col gap-4 lg:mt-2 lg:max-w-none lg:flex-row lg:flex-wrap">
-            <Link href="/registrasi-ulang/" className="btn btn-primary btn-block whitespace-nowrap lg:w-auto lg:px-8 lg:py-4">
-              Registrasi Ulang
-            </Link>
             {RECRUITMENT_OPEN ? (
               <Link href="/join-us/" className="btn btn-secondary btn-block whitespace-nowrap lg:w-auto lg:px-8 lg:py-4">
                 Join Us Now!

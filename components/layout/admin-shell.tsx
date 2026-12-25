@@ -8,7 +8,7 @@ import AuthGuard from "@/components/layout/auth-guard";
 import { IconClipboard, IconFile, IconLogout, IconUserCheck, IconUsers, IconWallet } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/primitives";
 import ThemeToggle from "@/components/ui/theme-toggle";
-import { logout } from "@/lib/auth";
+import { canReviewFinance, logout } from "@/lib/auth";
 import type { Role, Session } from "@/lib/types";
 
 const ROLE_NAME: Record<Role, string> = {
@@ -24,6 +24,7 @@ const NAV = [
   { href: "/admin/registrasi-ulang/", label: "Registrasi Ulang", Icon: IconUserCheck },
   { href: "/admin/anggota-lama/", label: "Anggota Lama", Icon: IconFile },
   { href: "/admin/uang-kas/", label: "Uang Kas", Icon: IconWallet },
+  { href: "/admin/update-kas/", label: "Update Kas Manual", Icon: IconWallet, financeOnly: true },
   { href: "/admin/staff/", label: "Akun Staf", Icon: IconUserCheck, superadminOnly: true },
 ];
 
@@ -45,7 +46,9 @@ function Shell({ session, children }: { session: Session; children: ReactNode })
     router.replace("/");
   };
 
-  const nav = NAV.filter((n) => !n.superadminOnly || session.role === "superadmin").map(({ href, label, Icon }) => (
+  const nav = NAV.filter(
+    (n) => (!n.superadminOnly || session.role === "superadmin") && (!n.financeOnly || canReviewFinance(session.role)),
+  ).map(({ href, label, Icon }) => (
     <Link
       key={href}
       href={href}

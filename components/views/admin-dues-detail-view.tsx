@@ -152,7 +152,11 @@ function DetailBody({ item, canReview, onChanged }: { item: DuesPayment; canRevi
         ) : (
           <section className="card stack w-full gap-2 xl:w-[420px] xl:shrink-0">
             <h2 className="text-h2 text-[18px]">Bukti Pembayaran</h2>
-            <p className="text-body-sm">Tidak ada bukti: ini kelebihan bayar kas dari data lama.</p>
+            <p className="text-body-sm">
+              {item.source === "manual"
+                ? "Tidak ada bukti: dicatat manual oleh admin."
+                : "Tidak ada bukti: ini kelebihan bayar kas dari data lama."}
+            </p>
           </section>
         )}
       </div>

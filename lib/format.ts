@@ -101,6 +101,7 @@ export const DUES_SOURCE: Record<DuesSource, string> = {
   re_registration: "Pembayaran registrasi ulang",
   recruitment: "Pembayaran pendaftaran anggota baru",
   legacy_credit: "Kelebihan bayar kas lama",
+  manual: "Dicatat manual oleh admin",
 };
 
 /** "2026-10-11T07:03:00Z" -> "11 Okt 2026, 14.03" (jam lokal peramban) */

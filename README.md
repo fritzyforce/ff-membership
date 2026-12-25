@@ -142,8 +142,13 @@ Detail (`/admin/members/detail/?id=`):
 bukti (URL sementara 5 menit) → **Approve** (lunas, tanggal verifikasi WIB) atau **Reject** (catatan wajib). Di detail anggota admin
 melihat ringkasan iuran dan bisa menyesuaikan **"Iuran dihitung sejak"** untuk kasus khusus.
 
+**Update kas manual** (`/admin/update-kas/`, Admin Finance / Superadmin): untuk pembayaran di luar aplikasi. Pilih anggota →
+pilih **bulan terakhir bayar** → semua bulan yang belum dibayar sejak mulai ditagih sampai bulan itu dicatat lunas (asal *Dicatat manual
+oleh admin*, tanpa bukti; maks. 12 bulan ke depan). Bulan yang sudah lunas / menunggu verifikasi dilewati. Ada pratinjau sebelum simpan;
+belum ada tombol batal di aplikasi.
+
 Keamanan: anggota hanya mengunggah ke folder `dues/<id-anggota>/` miliknya dan hanya melihat pembayarannya sendiri; semua tulis lewat
-RPC (`submit_dues_payment`, `approve_dues_payment`, `reject_dues_payment`); alokasi bulan dihitung & dikunci di database (satu bulan
+RPC (`submit_dues_payment`, `approve_dues_payment`, `reject_dues_payment`, `admin_record_manual_dues`); alokasi bulan dihitung & dikunci di database (satu bulan
 hanya bisa dibayar oleh satu pembayaran aktif; pengajuan per anggota diserialkan).
 
 **Riwayat uang kas** (Akun Saya & detail anggota di admin): kolom **Tanggal Bayar** (kapan dibayar/diajukan) dipisah dari **Tanggal Approve**

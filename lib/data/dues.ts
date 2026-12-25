@@ -17,6 +17,8 @@ const ERROR_TEXT: Record<string, string> = {
   NOT_FOUND: "Data pembayaran tidak ditemukan.",
   ALREADY_REVIEWED: "Pembayaran ini sudah direview oleh admin lain.",
   NOTE_REQUIRED: "Catatan wajib diisi saat menolak pembayaran.",
+  INVALID_PERIOD: "Bulan tidak valid.",
+  NOTHING_TO_ADD: "Tidak ada bulan yang perlu ditambahkan.",
 };
 const GENERIC_ERROR = "Terjadi kesalahan pada server. Coba lagi beberapa saat.";
 
@@ -200,6 +202,26 @@ export async function approveDues(id: string) {
 export async function rejectDues(id: string, note: string) {
   const { error } = await getSupabase().rpc("reject_dues_payment", { p_id: id, p_note: note });
   if (error) throw toDataError(error);
+}
+
+/** Bulan yang akan dicatat lunas bila bulan terakhir bayar = `through` (admin finance). */
+export async function previewManualDues(memberId: string, through: string): Promise<string[]> {
+  const { data, error } = await getSupabase().rpc("admin_preview_manual_dues", {
+    p_member_id: memberId,
+    p_through: through,
+  });
+  if (error) throw toDataError(error);
+  return data as string[];
+}
+
+/** Catat lunas semua bulan yang belum dibayar sampai `through`; mengembalikan jumlah bulannya. */
+export async function recordManualDues(memberId: string, through: string): Promise<number> {
+  const { data, error } = await getSupabase().rpc("admin_record_manual_dues", {
+    p_member_id: memberId,
+    p_through: through,
+  });
+  if (error) throw toDataError(error);
+  return data as number;
 }
 
 export { getProofUrl };

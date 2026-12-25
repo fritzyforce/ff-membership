@@ -159,8 +159,9 @@ export type DuesStatus = "processing" | "paid" | "rejected";
  *  - re_registration: pembayaran registrasi ulang, dihitung sebagai kas bulan registrasi
  *  - legacy_credit: kelebihan bayar kas dari data lama (tanpa bukti)
  *  - recruitment: pembayaran pendaftaran anggota baru (uang kas pertama)
+ *  - manual: dicatat admin untuk pembayaran di luar aplikasi (tanpa bukti)
  */
-export type DuesSource = "member" | "re_registration" | "legacy_credit" | "recruitment";
+export type DuesSource = "member" | "re_registration" | "legacy_credit" | "recruitment" | "manual";
 
 /** Pembayaran uang kas (data nyata dari Supabase). */
 export interface DuesPayment {
@@ -177,7 +178,7 @@ export interface DuesPayment {
   source: DuesSource;
   /** Bulan-bulan (YYYY-MM, urut) yang dibayar pembayaran ini; kosong bila tidak dimuat */
   periods: string[];
-  /** Path bukti di bucket privat payment-proofs; null untuk kelebihan bayar data lama */
+  /** Path bukti di bucket privat payment-proofs; null untuk kelebihan bayar data lama & catatan manual */
   proofPath: string | null;
   /** Terisi saat rejected */
   reviewNote: string;

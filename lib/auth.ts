@@ -13,6 +13,7 @@
 import { useEffect, useState } from "react";
 
 import { DataError } from "@/lib/errors";
+import { clearRecoveryPending, isRecoveryPending } from "@/lib/recovery";
 import { getSupabase } from "@/lib/supabase/client";
 import type { MemberStatus, Role, Session } from "@/lib/types";
 
@@ -74,7 +75,8 @@ async function resolveSession(force: boolean): Promise<Session | null> {
   const sb = getSupabase();
   const { data } = await sb.auth.getSession();
   const user = data.session?.user;
-  if (!user) {
+  // sesi dari tautan atur password belum dihitung login
+  if (!user || isRecoveryPending()) {
     cache = null;
     return null;
   }
@@ -118,6 +120,7 @@ export async function login(email: string, password: string): Promise<Session> {
     throw new DataError("Gagal masuk. Coba lagi.");
   }
 
+  clearRecoveryPending();
   const session = await loadSession(data.user.id, data.user.email ?? normalized);
   if (!session) {
     await sb.auth.signOut();
@@ -131,6 +134,7 @@ export async function login(email: string, password: string): Promise<Session> {
 export function logout() {
   signingOut = true;
   cache = null;
+  clearRecoveryPending();
   void getSupabase().auth.signOut();
 }
 
@@ -218,7 +222,10 @@ export async function requestPasswordReset(email: string) {
   }
 }
 
-/** Dipanggil di halaman reset-password, saat sesi recovery dari tautan email aktif. */
+/**
+ * Dipanggil di halaman reset-password, saat sesi recovery dari tautan email aktif.
+ * Setelah tersimpan, sesi diakhiri supaya pengguna masuk dengan password barunya.
+ */
 export async function setNewPassword(password: string) {
   const { error } = await getSupabase().auth.updateUser({ password });
   if (error) {
@@ -232,6 +239,9 @@ export async function setNewPassword(password: string) {
     }
     throw new DataError("Gagal mengubah password. Tautan mungkin sudah kedaluwarsa — minta tautan baru.");
   }
+  cache = null;
+  await getSupabase().auth.signOut();
+  clearRecoveryPending();
 }
 
 /**

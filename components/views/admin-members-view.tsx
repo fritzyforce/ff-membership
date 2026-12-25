@@ -24,7 +24,7 @@ import {
   type AdminMemberRow,
   type AuditEntry,
 } from "@/lib/data/members";
-import { formatDateShort } from "@/lib/format";
+import { formatDateShort, formatPeriod } from "@/lib/format";
 import { useData } from "@/lib/hooks";
 import type { MemberStatus, Role, Session } from "@/lib/types";
 
@@ -644,6 +644,8 @@ function describe(e: AuditEntry): string {
       return d.active ? "Akun diaktifkan" : "Akun dinonaktifkan";
     case "account.password_reset_requested":
       return "Email reset password dikirim";
+    case "dues.manual_added":
+      return `Uang kas dicatat manual: ${d.months} bulan, sampai ${formatPeriod(String(d.through))}`;
     default:
       return e.action;
   }

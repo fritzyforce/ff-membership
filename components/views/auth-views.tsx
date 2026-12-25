@@ -88,6 +88,8 @@ export function LoginView() {
   const [busy, setBusy] = useState(false);
   // dari halaman Register setelah akun berhasil dibuat (?registered=1)
   const justRegistered = useSearchParams().get("registered") === "1";
+  // dari halaman Reset Password setelah password baru disimpan (?reset=1)
+  const justReset = useSearchParams().get("reset") === "1";
 
   // Sudah login (atau baru klik tautan konfirmasi email) → langsung ke dashboard
   useEffect(() => {
@@ -135,6 +137,7 @@ export function LoginView() {
           Registrasi akun berhasil. Silakan masuk dengan email dan password yang baru kamu buat.
         </Notice>
       )}
+      {justReset && <Notice tone="success">Password berhasil diubah. Silakan masuk dengan password barumu.</Notice>}
       <form noValidate onSubmit={onSubmit} className="stack gap-4">
         <Field id="l-email" label="Email">
           <input id="l-email" className="input" type="email" placeholder="Email akun kamu" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -407,7 +410,7 @@ export function ResetPasswordView() {
     try {
       await setNewPassword(password);
       setDone(true);
-      setTimeout(() => router.replace("/login/"), 1500);
+      setTimeout(() => router.replace("/login/?reset=1"), 1500);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal mengubah password.");
       setBusy(false);
